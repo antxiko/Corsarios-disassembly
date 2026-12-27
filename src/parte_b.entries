@@ -1,0 +1,117 @@
+0x0103  # 0xD1BF: jp 0x0103, al acabar la cinta
+0x0DA4  # estado inicial, en 0x0119
+0x0EBD  # estado, de la tabla 0x65D7 (jp (hl) de 0x5918)
+0x0FBE  # estado, de la tabla 0x65D9 (jp (hl) de 0x5918)
+0x0FDA  # estado, de la tabla 0x65DB (jp (hl) de 0x5918)
+0x1003  # estado, de la tabla 0x65DD (jp (hl) de 0x5918)
+0x1012  # estado, de la tabla 0x65DF (jp (hl) de 0x5918)
+0x10A6  # estado, de la tabla 0x65E1 (jp (hl) de 0x5918)
+0x10C5  # estado, de la tabla 0x65E3 (jp (hl) de 0x5918)
+0x10E5  # estado, de la tabla 0x65E5 (jp (hl) de 0x5918)
+0x11C0  # estado, de la tabla 0x65E7 (jp (hl) de 0x5918)
+0x11DF  # estado, de la tabla 0x65E9 (jp (hl) de 0x5918)
+0x11E6  # estado, de la tabla 0x65EB (jp (hl) de 0x5918)
+0x11ED  # estado, de la tabla 0x65ED (jp (hl) de 0x5918)
+0x127F  # rutina del tipo 0 (jp (hl) de 0x5918)
+0x1322  # estado, de la tabla 0x65EF (jp (hl) de 0x5918)
+0x1599  # estado, de la tabla 0x65F1 (jp (hl) de 0x5918)
+0x15AC  # estado, de la tabla 0x65F7 (jp (hl) de 0x5918)
+0x15BD  # estado, de la tabla 0x65FF (jp (hl) de 0x5918)
+0x15F3  # estado, de la tabla 0x660F (jp (hl) de 0x5918)
+0x1622  # estado, de la tabla 0x6617 (jp (hl) de 0x5918)
+0x1647  # estado, de la tabla 0x6625 (jp (hl) de 0x5918)
+0x1665  # estado, de la tabla 0x65F3 (jp (hl) de 0x5918)
+0x169C  # estado, de la tabla 0x65F5 (jp (hl) de 0x5918)
+0x16CA  # estado, de la tabla 0x65F9 (jp (hl) de 0x5918)
+0x16E9  # estado, de la tabla 0x65FB (jp (hl) de 0x5918)
+0x1708  # estado, de la tabla 0x65FD (jp (hl) de 0x5918)
+0x1709  # estado, de la tabla 0x6601 (jp (hl) de 0x5918)
+0x1797  # estado, de la tabla 0x6605 (jp (hl) de 0x5918)
+0x17B4  # estado, de la tabla 0x6607 (jp (hl) de 0x5918)
+0x17DF  # estado, de la tabla 0x6609 (jp (hl) de 0x5918)
+0x1822  # estado, de la tabla 0x660B (jp (hl) de 0x5918)
+0x18C1  # estado, de la tabla 0x6611 (jp (hl) de 0x5918)
+0x18F0  # estado, de la tabla 0x6615 (jp (hl) de 0x5918)
+0x190A  # estado, de la tabla 0x6619 (jp (hl) de 0x5918)
+0x192B  # estado, de la tabla 0x661D (jp (hl) de 0x5918)
+0x195F  # estado, de la tabla 0x661F (jp (hl) de 0x5918)
+0x197C  # estado, de la tabla 0x6621 (jp (hl) de 0x5918)
+0x1992  # estado, de la tabla 0x6627 (jp (hl) de 0x5918)
+0x19E3  # estado, de la tabla 0x662B (jp (hl) de 0x5918)
+0x1A10  # estado, de la tabla 0x662D (jp (hl) de 0x5918)
+0x1A11  # estado, de la tabla 0x662F (jp (hl) de 0x5918)
+0x1A5C  # estado, de la tabla 0x6631 (jp (hl) de 0x5918)
+0x1ADF  # rutina del tipo 20 (jp (hl) de 0x5918)
+0x1AE3  # rutina del tipo 25 (jp (hl) de 0x5918)
+0x1AE7  # rutina del tipo 26 (jp (hl) de 0x5918)
+0x1AEB  # rutina del tipo 27 (jp (hl) de 0x5918)
+0x1AF7  # estado, de la tabla 0x6633 (jp (hl) de 0x5918)
+0x1B5E  # estado, de la tabla 0x6635 (jp (hl) de 0x5918)
+0x1B8A  # estado, de la tabla 0x6637 (jp (hl) de 0x5918)
+0x1BC1  # estado, de la tabla 0x6639 (jp (hl) de 0x5918)
+0x1BD0  # estado, de la tabla 0x663B (jp (hl) de 0x5918)
+0x1C16  # estado, de la tabla 0x663F (jp (hl) de 0x5918)
+0x1C4E  # estado, de la tabla 0x6641 (jp (hl) de 0x5918)
+0x1C65  # estado, de la tabla 0x6643 (jp (hl) de 0x5918)
+0x1C84  # estado, de la tabla 0x6645 (jp (hl) de 0x5918)
+0x1CA0  # estado, de la tabla 0x6647 (jp (hl) de 0x5918)
+0x1CC2  # estado, de la tabla 0x6649 (jp (hl) de 0x5918)
+0x1CF2  # estado, de la tabla 0x664B (jp (hl) de 0x5918)
+0x6771  # estado, de la tabla 0x6623 (jp (hl) de 0x5918)
+0x120C  # la rutina de las cuerdas y escaleras, en 0x0D59 (jp (hl) de 0x62DA)
+0x8AB8  # la interrupcion, en 0x0038 (0x8AAD)
+0x8AEA  # el gancho H.TIMI, en 0xFD9F (0x8AA4)
+0x8ADD  # repone el gancho; nadie la llama
+0x8AFE  # espera un cuadro; nadie la llama
+0x7EF9  # pinta media fila de una figura, de la tabla 0x7E70
+0x7EF8  # pinta media fila de una figura, de la tabla 0x7E72
+0x7F0C  # pinta media fila de una figura, de la tabla 0x7E74
+0x7F20  # pinta media fila de una figura, de la tabla 0x7E78
+0x7F3E  # pinta media fila de una figura, de la tabla 0x7E7C
+0x7F6D  # pinta media fila de una figura, de la tabla 0x7E80
+0x7F5D  # pinta media fila de una figura, de la tabla 0x7E84
+0x7FA4  # pinta media fila de una figura, de la tabla 0x7E88
+0x7F94  # pinta media fila de una figura, de la tabla 0x7E8C
+0x7FFB  # pinta media fila de una figura, de la tabla 0x7E90
+0x7FE1  # pinta media fila de una figura, de la tabla 0x7E92
+0x8003  # pinta media fila de una figura, de la tabla 0x7E94
+0x7FEE  # pinta media fila de una figura, de la tabla 0x7E96
+0x8033  # pinta media fila de una figura, de la tabla 0x7E98
+0x800D  # pinta media fila de una figura, de la tabla 0x7E9A
+0x8042  # pinta media fila de una figura, de la tabla 0x7E9C
+0x801F  # pinta media fila de una figura, de la tabla 0x7E9E
+0x8A7D  # orden de la partitura, de la tabla 0x8687
+0x88F4  # orden de la partitura, de la tabla 0x8689
+0x8904  # orden de la partitura, de la tabla 0x868B
+0x8A57  # orden de la partitura, de la tabla 0x868D
+0x8A3A  # orden de la partitura, de la tabla 0x868F
+0x8A60  # orden de la partitura, de la tabla 0x8691
+0x8950  # orden de la partitura, de la tabla 0x8693
+0x895B  # orden de la partitura, de la tabla 0x8695
+0x896E  # orden de la partitura, de la tabla 0x8697
+0x8981  # orden de la partitura, de la tabla 0x8699
+0x89A3  # orden de la partitura, de la tabla 0x869B
+0x89C8  # orden de la partitura, de la tabla 0x869D
+0x89FF  # orden de la partitura, de la tabla 0x869F
+0x8A0C  # orden de la partitura, de la tabla 0x86A1
+0x898D  # orden de la partitura, de la tabla 0x86A3
+0x5919  # codigo que nadie llama
+0x599A  # codigo que nadie llama
+0x59F1  # codigo que nadie llama
+0x5D6A  # codigo que nadie llama
+0x5D76  # codigo que nadie llama
+0x5E02  # codigo que nadie llama
+0x5E69  # codigo que nadie llama
+0x5EA7  # codigo que nadie llama
+0x5F3B  # codigo que nadie llama
+0x62A1  # codigo que nadie llama
+0x62DB  # codigo que nadie llama
+0x7A87  # codigo que nadie llama
+0x80EA  # codigo que nadie llama
+0x86DB  # codigo que nadie llama
+0x86F1  # codigo que nadie llama
+0x8BF1  # codigo que nadie llama
+0x8C30  # codigo que nadie llama
+0x8CD5  # codigo que nadie llama
+0x5DAA  # codigo que nadie llama
+0x7A8D  # codigo que nadie llama

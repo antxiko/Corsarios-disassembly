@@ -1,0 +1,282 @@
+{
+ "bios": {
+  "56": "FILVRM: llena un trozo de VRAM",
+  "5c": "LDIRVM: de la memoria a la VRAM",
+  "5f": "CHGMOD: cambia de pantalla",
+  "62": "CHGCLR: cambia los colores",
+  "141": "SNSMAT: una fila del teclado",
+  "d5": "GTSTCK: la palanca",
+  "d8": "GTTRIG: el disparo",
+  "1c": "CALSLT: llama a la BIOS"
+ },
+ "clase": {
+  "8da2": "mando",
+  "8da3": "mando",
+  "8eb7": "estado",
+  "8eb5": "lado"
+ },
+ "campo": {
+  "0": "marcas",
+  "1": "lado",
+  "b": "tipo",
+  "3": "estado"
+ },
+ "enum": {
+  "tipo": {
+   "0": "el heroe",
+   "1": "la salpicadura",
+   "2": "de donde salen marineros",
+   "3": "marinero",
+   "4": "de donde salen toneles",
+   "5": "tonel que rueda",
+   "6": "de donde caen cosas",
+   "7": "lo que cae",
+   "8": "toneles apilados",
+   "9": "la pareja que se besa",
+   "a": "la cuerda del que cuelga",
+   "b": "el que cuelga",
+   "c": "de donde baja el de la cuerda",
+   "d": "el que baja por la cuerda",
+   "e": "de donde salen pajaros",
+   "f": "pajaro",
+   "10": "letrero",
+   "11": "letrero",
+   "12": "de donde salen piratas",
+   "13": "pirata del sable",
+   "14": "el gigante",
+   "15": "la dama",
+   "16": "el tiburon",
+   "17": "la salpicadura de la dama",
+   "18": "el asta",
+   "1c": "bandera"
+  },
+  "estado": {
+   "0": "quieto",
+   "1": "cayendo",
+   "2": "agachado",
+   "3": "saltando",
+   "4": "en la cuerda",
+   "5": "le dan",
+   "6": "se hunde",
+   "7": "cae muerto",
+   "8": "da un tajo",
+   "9": "patada en la cuerda",
+   "a": "patada",
+   "b": "cae de muy alto"
+  }
+ },
+ "bits": {
+  "mando": {
+   "0": "arriba",
+   "1": "abajo",
+   "2": "izquierda",
+   "3": "derecha",
+   "4": "disparo",
+   "6": "parar",
+   "7": "abandonar"
+  },
+  "marcas": {
+   "7": "viva",
+   "6": "nacida aqui",
+   "2": "hay que quitarla",
+   "1": "no se guarda al salir"
+  },
+  "lado": {
+   "7": "da con la cabeza",
+   "6": "pisa suelo",
+   "5": "pared a la derecha",
+   "4": "pared a la izquierda",
+   "2": "mira a la izquierda",
+   "3": "ya ha empezado"
+  },
+  "estado": {},
+  "tipo": {}
+ },
+ "param": {
+  "5cea": {
+   "A": "por cuanto",
+   "DE": "lo que se multiplica"
+  },
+  "8bcf": {
+   "HL": "direccion de la VRAM",
+   "A": "el byte"
+  },
+  "8be2": {
+   "HL": "direccion de la VRAM"
+  },
+  "86a6": {
+   "HL": "la partitura del canal A",
+   "DE": "la del canal B",
+   "BC": "la del canal C"
+  },
+  "870d": {
+   "A": "en que canal",
+   "HL": "el sonido"
+  },
+  "8bb5": {
+   "A": "registro del PSG",
+   "C": "valor"
+  },
+  "8b6e": {
+   "A": "fila del teclado",
+   "E": "bit de la tecla"
+  },
+  "8b1a": {
+   "HL": "que teclas se miran"
+  },
+  "8d4c": {
+   "B": "linea",
+   "C": "columna",
+   "DE": "desde que cifra"
+  },
+  "80f4": {
+   "B": "linea",
+   "C": "columna"
+  },
+  "810f": {
+   "B": "linea",
+   "C": "columna"
+  },
+  "5e7e": {
+   "HL": "lo que nace",
+   "B": "cuantas se miran"
+  },
+  "5e6f": {
+   "B": "cuantas se miran"
+  },
+  "5e94": {
+   "A": "tipo",
+   "B": "cuantas se miran"
+  },
+  "5e1e": {
+   "HL": "lo que nace",
+   "IY": "la ficha"
+  },
+  "5d1d": {
+   "E": "cuadros por postura",
+   "C": "primera postura",
+   "B": "ultima postura"
+  },
+  "8c22": {
+   "HL": "hasta donde",
+   "DE": "desde donde"
+  },
+  "8c53": {
+   "HL": "la lista de losetas",
+   "DE": "donde van"
+  },
+  "191d": {
+   "DE": "puntos desde el borde de la ventana"
+  },
+  "1925": {
+   "DE": "puntos desde el borde de la ventana"
+  },
+  "13bd": {
+   "C": "lo que alcanza el primero",
+   "B": "lo que alcanza el segundo"
+  },
+  "1417": {
+   "A": "tipo"
+  },
+  "5c37": {
+   "L": "tipo"
+  },
+  "7da5": {
+   "L": "tipo",
+   "C": "postura"
+  },
+  "8bbd": {
+   "HL": "lo que recibe la BIOS",
+   "BC": "cuantos bytes"
+  },
+  "0e59": {
+   "DE": "los puntos"
+  },
+  "5a03": {
+   "C": "cuadros que sube",
+   "IY": "la tabla"
+  },
+  "5987": {
+   "C": "desde que postura"
+  },
+  "59a2": {
+   "C": "desde que postura"
+  },
+  "0dc0": {
+   "E": "cuantos cuadros"
+  },
+  "62e8": {
+   "A": "que se busca"
+  },
+  "165a": {
+   "B": "cuanto de raro"
+  },
+  "1435": {
+   "HL": "quien lo manda",
+   "BC": "lo que nace a la izquierda",
+   "DE": "lo que nace a la derecha",
+   "A": "tipo"
+  },
+  "150f": {
+   "HL": "quien lo manda",
+   "BC": "lo que nace a la izquierda",
+   "DE": "lo que nace a la derecha",
+   "A": "tipo"
+  },
+  "1522": {
+   "BC": "lo que nace a la izquierda",
+   "DE": "lo que nace a la derecha",
+   "A": "tipo"
+  },
+  "155f": {
+   "A": "el margen"
+  }
+ },
+ "deja": {
+  "5cfc": {
+   "A": "numero al azar"
+  },
+  "5cea": {
+   "HL": "el producto"
+  },
+  "80f4": {
+   "DE": "direccion de la VRAM"
+  },
+  "810f": {
+   "DE": "direccion en el cuadro"
+  },
+  "8be2": {
+   "A": "lo que hay en la VRAM"
+  },
+  "1417": {
+   "BC": "alto y ancho"
+  },
+  "628e": {
+   "A": "con que ha topado"
+  },
+  "191d": {
+   "HL": "la X en el nivel"
+  },
+  "1925": {
+   "HL": "la Y en el nivel"
+  },
+  "5f34": {
+   "BC": "el numero con signo"
+  },
+  "7da5": {
+   "HL": "el dibujo"
+  },
+  "8b1a": {
+   "A": "las teclas"
+  },
+  "8b32": {
+   "A": "la palanca"
+  },
+  "62e8": {
+   "C": "con que ha topado"
+  },
+  "136f": {
+   "BC": "lo que alcanza el golpe"
+  }
+ }
+}

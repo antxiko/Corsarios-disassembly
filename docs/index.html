@@ -1,0 +1,99 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corsarios - commented disassembly</title>
+<style>
+:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
+  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;
+  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}
+:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;
+  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;
+  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;
+  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.w{max-width:1120px;margin:0 auto}
+.n{max-width:68ch}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+a{color:var(--cyan)}
+img{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+header.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  padding:4rem 0 2rem;text-align:center}
+header.top img{width:min(100%,642px)}
+.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}
+.claim b{color:var(--tinta);font-weight:400}
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);
+  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}
+.ficha b{color:var(--rojo);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}
+nav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  margin-bottom:1rem}
+section{margin-top:4.5rem;scroll-margin-top:1rem}
+section>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}
+.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cifra{background:var(--panel);padding:1.1rem}
+.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}
+.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}
+.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}
+.hall p{margin:0 0 1rem}
+pre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;
+  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}
+.par{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}
+.par figure{margin:0}
+table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;
+  overflow-x:auto}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}
+th{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;color:var(--oro)}
+.nivel{margin-top:2rem}
+.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.nivel em{color:var(--cyan);font-style:normal}
+.sep{color:var(--suave);margin:0 .6rem}
+.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}
+.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;
+  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}
+.dir{font-variant-numeric:tabular-nums;color:var(--verde)}
+footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
+  color:var(--suave);font-size:12px}
+
+/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un
+   100% mal leido hace mas dano que no ponerlo. */
+.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;
+  padding:1rem 1.2rem;max-width:900px;border-radius:4px}
+.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin:1.5rem 0}
+.galeria figure{margin:0}
+.galeria img{width:100%;height:auto;image-rendering:pixelated;
+  border:1px solid var(--linea);border-radius:3px}
+.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
+td audio{min-width:270px}
+audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
+</style>
+<header class="top">
+  <img src="data:image/png;base64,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" alt="Corsarios">
+  <p class="claim">A fortress, a jungle and a galleon. Here are <b>both whole levels</b>, from the courtyard to the figurehead. And its secrets: <b>two keyboard cheats</b>, one of them spelling a person's name, <b>two endings</b> and scraps of MSX-DOS forgotten in the loader.</p>
+  <p class="ficha">Opera Soft - <b>1989</b> - <b>2</b> parts - <b>tape</b> - <b>MSX</b>, 64 KB - Dump <b>f710f42a...</b></p>
+</header>
+<p class="ficha" style="border:1px solid var(--oro);padding:.8em 1em;margin:1.5em 0">
+<b>There are no screenshots from another emulator here.</b> Every picture comes from <b>the tape's own data</b> or from <b>running it</b> on an emulator of ours. Many scenes are reached by writing the hero's position into memory.</p>
+<nav><a href="PART-ONE.html">Part one</a><a href="PART-TWO.html">Part two</a><a href="THE-MAPS.html">The maps</a><a href="THE-CHARACTERS.html">The characters</a><a href="THE-SOUND.html">The sound</a><a href="THE-TEXTS.html">The texts</a><span style="opacity:.35">|</span><a href="SECRETS-AND-BUGS.html">Secrets and bugs</a><span style="opacity:.35">|</span><a href="UNDER-THE-HOOD.html">Under the hood</a><a href="es/" style="margin-left:auto;color:var(--oro)">En castellano</a></nav>
+<section id="numbers">
+  <h2>The tape in numbers</h2>
+  <div class="cifras"><div class="cifra"><b>100%</b><span>of the binary explained</span></div><div class="cifra"><b>1,341</b><span>routines and labels</span></div><div class="cifra"><b>92.2%</b><span>of the listing commented</span></div><div class="cifra"><b>24,815</b><span>bytes of code</span></div><div class="cifra"><b>65,810</b><span>bytes of data</span></div><div class="cifra"><b>0</b><span>bytes unidentified</span></div></div>
+</section>
+<section id="pages"><h2>What is inside</h2><div class="hall"><h3>The game</h3><ul><li><a href="PART-ONE.html">Part one</a>: out of the fortress and on to the boat: keys, blows and weapons.</li><li><a href="PART-TWO.html">Part two</a>: the galleon: four flags, four giants and the lady.</li><li><a href="THE-MAPS.html">The maps</a>: both levels, whole, with everybody in place.</li><li><a href="THE-CHARACTERS.html">The characters</a>: who hits, how hard and how much they can take.</li><li><a href="THE-SOUND.html">The sound</a>: two tunes and seventeen effects.</li><li><a href="THE-TEXTS.html">The texts</a>: everything it writes, translated.</li></ul></div><div class="hall"><h3>Curiosities</h3><ul><li><a href="SECRETS-AND-BUGS.html">Secrets and bugs</a>: two cheats, two endings and what was left in the loader.</li></ul></div><div class="hall"><h3>Under the hood</h3><ul><li><a href="UNDER-THE-HOOD.html">Under the hood</a>: the two sides of the tape and how it is built.</li></ul></div></section>
+<footer><p>This is documentation and preservation work: the code and artwork still belong to their authors and to Opera Soft, and the tape image is not distributed.</p></footer>

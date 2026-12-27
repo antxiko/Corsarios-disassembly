@@ -1,0 +1,191 @@
+0119 la rutina de cada vuelta
+1cc8 la ventana tiembla hacia arriba o hacia abajo
+695f las posturas de andar
+696f posturas del salto hacia la derecha, subiendo
+6970 posturas del salto hacia la derecha, bajando
+6971 posturas del salto hacia la izquierda, subiendo
+6972 posturas del salto hacia la izquierda, bajando
+6974 lo que avanza el salto
+69de la cuerda baja o sube
+6a21 cuanto falta para que el gigante cambie de lado
+6a26 golpes que faltan para que lo tire
+76a7 el nivel: donde se paran las ventanas
+76a9 fila donde empieza el nivel
+76ab las ventanas del nivel
+76ad ancho del nivel, en losetas
+76af alto del nivel, en losetas
+76b1 pantallas a lo ancho
+76b5 la tabla de pantallas
+76b7 los dibujos de las losetas
+76b9 los colores de las losetas
+76bb las zonas de color
+76bd los suelos de cada pantalla
+76bf las cuerdas de cada pantalla
+76c3 la lista de cosas del nivel
+76c5 la lista viva del nivel
+76c7 columna de la ventana en la pantalla
+76c8 fila de la ventana en la pantalla
+76c9 alto del cuadro, en losetas
+76ca ancho del cuadro, en losetas
+76cb columna de la esquina
+76cc fila de la esquina
+76cd alto de la ventana, en puntos
+76cf ancho de la ventana, en medias losetas
+76d2 hacia donde no corre la ventana
+76d7 columna de la ventana en el nivel
+76d9 fila de la ventana en el nivel
+827c la figura que se pinta
+82fc donde va el cuadro en la VRAM
+82fe donde se monta el cuadro
+8300 donde van los colores en la VRAM
+8302 la loseta vacia, linea 0
+8303 la loseta vacia, linea 1
+8304 la loseta vacia, linea 2
+8305 la loseta vacia, linea 3
+8306 la loseta vacia, linea 4
+8307 la loseta vacia, linea 5
+8308 la loseta vacia, linea 6
+8309 la loseta vacia, linea 7
+8d3f los dibujos que se usan
+8d41 los colores que se usan
+8d98 pantalla del nivel, o ancho de la pieza
+8d9a lo que se salta en el mapa
+8d9c donde sigue la lista de piezas
+8d9e la pieza
+8da0 alto de la pieza
+8da1 ancho de la pieza
+8da2 las teclas de ahora
+8da8 se deja a medias la vuelta por las fichas
+8da9 la semilla del azar
+8dae su X, antes de moverse
+8db0 su Y, antes de moverse
+8db2 alto del que se mira
+8db3 ancho del que se mira
+8db4 que se busca: obstaculos o cuerdas
+8db5 el suelo o la cuerda con que ha topado
+8db7 la pared con que ha topado
+8db9 cuadros desde que se espero
+8dba cuadros que han pasado
+8dbb el numero, en cinco cifras
+8dd4 X de la ventana, en losetas
+8dd6 Y de la ventana, en losetas
+8dd8 columna del trozo que se monta
+8dda fila del trozo que se monta
+8ddc losetas que ha corrido a lo ancho
+8ddd losetas que ha corrido a lo alto
+8dde columna de la pieza o la figura
+8ddf fila de la pieza o la figura
+8de0 alto de la pieza o la figura
+8de1 ancho de la pieza o la figura
+8de2 columnas que se ven
+8de3 filas que se ven
+8de4 la figura va del reves
+8de5 se monta la ventana entera
+8de6 la figura va sin mascara
+8de7 columnas que se quedan fuera por la izquierda
+8de8 filas que se quedan fuera por arriba
+8de9 ancho del trozo
+8dea alto del trozo
+8ded la pila, para volver a ponerla
+8def donde se monta el mapa de losetas
+8df1 el resto de la X, en medias losetas
+8df2 la figura va corrida media loseta
+8df3 el color de la figura
+8df4 encima o con mascara
+8df5 cuantas pantallas caen a lo ancho
+8df7 fila dentro de la primera pantalla
+8df8 columna dentro de la primera pantalla
+8df9 alto del trozo en la primera pantalla
+8dfa ancho del trozo en la primera pantalla
+8dfd columna del trozo en la segunda pantalla
+8dfe columna del mapa en la segunda pantalla
+8dff columna dentro de la segunda pantalla
+8e00 la primera pantalla que cae
+8e01 ancho en la segunda pantalla
+8e02 columna de la primera pantalla
+8e03 la pantalla de abajo
+8e05 la pantalla que se monta
+8e06 lo que lleva montado a lo ancho
+8e07 filas de la primera pantalla
+8e08 fila del mapa en la pantalla de abajo
+8e09 filas que faltan
+8e0a filas de la pantalla de abajo
+8e0c columnas que faltan
+8e0d alto del trozo, otra vez
+8e0e lo que lleva montado a lo alto
+8e0f columna del trozo
+8e10 fila del trozo
+8e11 ancho del trozo que falta
+8e12 alto del trozo que falta
+8e13 fila de la pantalla
+8e14 columna de la pantalla
+8e15 el canal A de la musica
+8e16 el canal A, desde el segundo byte
+8e2f el canal B de la musica
+8e49 el canal C de la musica
+8e63 periodo del ruido, si ha cambiado
+8e64 la mezcla del PSG
+8e65 que canal se esta llevando
+8e66 la pila del canal A
+8e7a la pila del canal B
+8e8e la pila del canal C
+8ea2 las fichas, desde antes de la primera
+8ea3 las fichas a cero
+8eb4 la ficha del heroe
+8eb5 hacia donde mira el heroe
+8eb7 estado del heroe
+8ebe postura del heroe
+8ec0 la Y del heroe
+8ec2 la X del heroe
+8ec6 la ficha de la dama
+8ecb cuenta de la dama
+8ecd cuenta propia de la dama
+8f20 las fichas de los que nacen
+90e2 la ficha del letrero del final
+90ee Y del letrero
+90f0 X del letrero
+90f4 la ficha del letrero
+9100 Y del letrero, al empezar
+9106 fin de las fichas
+9107 el mapa de losetas de la ventana
+9387 los colores del cuadro
+9388 los colores del cuadro, a cero
+9798 cuenta atras que nadie mira
+9799 los puntos
+979b las vidas
+979d Y donde estaba quieto
+979f X donde estaba quieto
+97a1 columna de la ventana cuando estaba quieto
+97a3 la cuerda que tiene
+97a5 cuadros que lleva en el aire
+97a7 estado antes del golpe
+97a8 postura antes del golpe
+97a9 el que manda crear
+97ab lo que nace por la izquierda
+97ad lo que nace por la derecha
+97af alto del primero
+97b0 ancho del primero
+97b1 alto del segundo
+97b2 ancho del segundo
+97b3 ancho del primero, con su golpe
+97b4 ancho del segundo, con su golpe
+97b5 X del primero
+97b7 X del segundo
+97b9 el heroe esta pegando
+97ba cuadros de respiro
+97bb banderas cogidas
+97bc murio al caer de alto
+97bd hacia donde no corria la ventana, antes del gigante
+97be vidas infinitas
+97bf murio en el agua
+97c0 cuadros que le quedan al temblor
+97c2 si se juega, o el titulo
+97c3 fin de las variables
+98c3 los dibujos y colores del marcador
+9e43 las losetas del marcador
+a000 el cuadro que se monta
+f3e0 RG1SAV: el registro 1 del VDP
+f3eb BDRCLR: el color del borde
+fcc0 EXPTBL: la ranura de la BIOS
+fd9f H.TIMI: el gancho de la interrupcion
+fda0 H.TIMI, la direccion
