@@ -48,12 +48,12 @@
 8309 la loseta vacia, linea 7
 8d3f los dibujos que se usan
 8d41 los colores que se usan
-8d98 pantalla del nivel, o ancho de la pieza
-8d9a lo que se salta en el mapa
+8d98 la primera fila de la pieza, desde la columna que toca
+8d9a la fila de la pieza por la que se empieza
 8d9c donde sigue la lista de piezas
 8d9e la pieza
-8da0 alto de la pieza
-8da1 ancho de la pieza
+8da0 fila de la pieza que toca, si se repite
+8da1 columna de la pieza que toca, si se repite
 8da2 las teclas de ahora
 8da8 se deja a medias la vuelta por las fichas
 8da9 la semilla del azar
@@ -73,52 +73,52 @@
 8dda fila del trozo que se monta
 8ddc losetas que ha corrido a lo ancho
 8ddd losetas que ha corrido a lo alto
-8dde columna de la pieza o la figura
-8ddf fila de la pieza o la figura
-8de0 alto de la pieza o la figura
-8de1 ancho de la pieza o la figura
+8dde alto de la pieza o la figura
+8ddf ancho de la pieza o la figura
+8de0 columna donde empieza lo que se ve
+8de1 fila donde empieza lo que se ve
 8de2 columnas que se ven
 8de3 filas que se ven
 8de4 la figura va del reves
 8de5 se monta la ventana entera
 8de6 la figura va sin mascara
-8de7 columnas que se quedan fuera por la izquierda
-8de8 filas que se quedan fuera por arriba
-8de9 ancho del trozo
-8dea alto del trozo
+8de7 X de la figura, o columna del mapa donde se monta
+8de8 columna de la pieza en su pantalla
+8de9 Y de la figura, o fila del mapa donde se monta
+8dea fila de la pieza en su pantalla
 8ded la pila, para volver a ponerla
 8def donde se monta el mapa de losetas
 8df1 el resto de la X, en medias losetas
 8df2 la figura va corrida media loseta
 8df3 el color de la figura
 8df4 encima o con mascara
-8df5 cuantas pantallas caen a lo ancho
-8df7 fila dentro de la primera pantalla
-8df8 columna dentro de la primera pantalla
-8df9 alto del trozo en la primera pantalla
-8dfa ancho del trozo en la primera pantalla
-8dfd columna del trozo en la segunda pantalla
-8dfe columna del mapa en la segunda pantalla
-8dff columna dentro de la segunda pantalla
-8e00 la primera pantalla que cae
-8e01 ancho en la segunda pantalla
-8e02 columna de la primera pantalla
-8e03 la pantalla de abajo
-8e05 la pantalla que se monta
-8e06 lo que lleva montado a lo ancho
-8e07 filas de la primera pantalla
-8e08 fila del mapa en la pantalla de abajo
-8e09 filas que faltan
-8e0a filas de la pantalla de abajo
-8e0c columnas que faltan
-8e0d alto del trozo, otra vez
-8e0e lo que lleva montado a lo alto
-8e0f columna del trozo
-8e10 fila del trozo
-8e11 ancho del trozo que falta
-8e12 alto del trozo que falta
-8e13 fila de la pantalla
-8e14 columna de la pantalla
+8df5 donde esta la pantalla de arriba a la izquierda
+8df7 primera columna de la pantalla de arriba a la izquierda
+8df8 primera fila de la pantalla de arriba a la izquierda
+8df9 hasta que columna de la pantalla de arriba a la izquierda
+8dfa hasta que fila de la pantalla de arriba a la izquierda
+8dfd donde esta la pantalla de arriba a la derecha
+8dfe donde esta la pantalla de arriba a la derecha, byte alto
+8dff primera columna de la pantalla de arriba a la derecha
+8e00 primera fila de la pantalla de arriba a la derecha
+8e01 hasta que columna de la pantalla de arriba a la derecha
+8e02 hasta que fila de la pantalla de arriba a la derecha
+8e03 columna del mapa donde cae la pantalla de arriba a la derecha
+8e05 donde esta la pantalla de abajo a la izquierda
+8e06 donde esta la pantalla de abajo a la izquierda, byte alto
+8e07 primera columna de la pantalla de abajo a la izquierda
+8e08 primera fila de la pantalla de abajo a la izquierda
+8e09 hasta que columna de la pantalla de abajo a la izquierda
+8e0a hasta que fila de la pantalla de abajo a la izquierda
+8e0c fila del mapa donde cae la pantalla de abajo a la izquierda
+8e0d donde esta la pantalla de abajo a la derecha
+8e0e donde esta la pantalla de abajo a la derecha, byte alto
+8e0f primera columna de la pantalla de abajo a la derecha
+8e10 primera fila de la pantalla de abajo a la derecha
+8e11 hasta que columna de la pantalla de abajo a la derecha
+8e12 hasta que fila de la pantalla de abajo a la derecha
+8e13 columna del mapa donde cae la pantalla de abajo a la derecha
+8e14 fila del mapa donde cae la pantalla de abajo a la derecha
 8e15 el canal A de la musica
 8e16 el canal A, desde el segundo byte
 8e2f el canal B de la musica

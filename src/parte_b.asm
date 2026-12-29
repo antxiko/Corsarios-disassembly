@@ -3960,7 +3960,7 @@ monta_fondo:		; Monta en el mapa las losetas de un trozo del nivel
 	call borra_trozo		;5f4b   ; deja a cero ese trozo
 	call que_pantallas		;5f4e   ; que cuatro pantallas del nivel caen en el trozo
 	ld b,004h		;5f51   ; 4 vueltas
-	ld ix,08df5h		;5f53   ; cuantas pantallas caen a lo ancho
+	ld ix,08df5h		;5f53   ; donde esta la pantalla de arriba a la izquierda
 monta_fondo_1:
 	push bc			;5f57   ; guarda BC mientras llama a pon_piezas
 	push ix		;5f58   ; guarda IX mientras llama a pon_piezas
@@ -3970,9 +3970,9 @@ monta_fondo_1:
 	jr z,monta_fondo_2		;5f61   ; si: adelante, a 0x5F88
 	ld h,a			;5f63   ; marcas de lado y suelo, a H
 	ld a,(ix+006h)		;5f64   ; cuenta de caer
-	ld (08de7h),a		;5f67   ; guarda columnas que se quedan fuera por la izquierda
+	ld (08de7h),a		;5f67   ; guarda X de la figura, o columna del mapa donde se monta
 	ld a,(ix+007h)		;5f6a   ; cuenta propia
-	ld (08de9h),a		;5f6d   ; guarda ancho del trozo
+	ld (08de9h),a		;5f6d   ; guarda Y de la figura, o fila del mapa donde se monta
 	ld a,(hl)			;5f70   ; lee el byte que toca
 	inc hl			;5f71   ; HL al byte siguiente, que es el que toca
 	ld h,(hl)			;5f72
@@ -4018,15 +4018,15 @@ que_pantallas:		; Que cuatro pantallas del nivel caen en el trozo
 	ld a,l			;5fae   ; Y de la ventana, en losetas, byte bajo, a A
 	and 01fh		;5faf   ; Y de la ventana, en losetas, byte bajo: solo los bits de 0x1F
 	ld e,a			;5fb1   ; Y de la ventana, en losetas, byte bajo, a E
-	ld (08df8h),a		;5fb2   ; guarda columna dentro de la primera pantalla
-	ld (08e00h),a		;5fb5   ; guarda la primera pantalla que cae
+	ld (08df8h),a		;5fb2   ; guarda primera fila de la pantalla de arriba a la izquierda
+	ld (08e00h),a		;5fb5   ; guarda primera fila de la pantalla de arriba a la derecha
 	add a,c			;5fb8   ; Y de la ventana, en losetas, byte bajo + C
-	ld (08dfah),a		;5fb9   ; guarda ancho del trozo en la primera pantalla
-	ld (08e02h),a		;5fbc   ; guarda columna de la primera pantalla
+	ld (08dfah),a		;5fb9   ; guarda hasta que fila de la pantalla de arriba a la izquierda
+	ld (08e02h),a		;5fbc   ; guarda hasta que fila de la pantalla de arriba a la derecha
 	ld a,020h		;5fbf   ; 0x20 menos Y de la ventana, en losetas, byte bajo
 	sub e			;5fc1   ; 0x20 menos Y de la ventana - Y de la ventana, en losetas, byte bajo
-	ld (08e0ch),a		;5fc2   ; guarda columnas que faltan
-	ld (08e14h),a		;5fc5   ; guarda columna de la pantalla
+	ld (08e0ch),a		;5fc2   ; guarda fila del mapa donde cae la pantalla de abajo a la izquierda
+	ld (08e14h),a		;5fc5   ; guarda fila del mapa donde cae la pantalla de abajo a la derecha
 	call entre_32		;5fc8   ; A, HL entre 32
 	ld a,(076b1h)		;5fcb   ; pantallas a lo ancho
 	ex de,hl			;5fce   ; HL pasa a DE: pantallas a lo ancho
@@ -4038,66 +4038,66 @@ que_pantallas:		; Que cuatro pantallas del nivel caen en el trozo
 	ld a,l			;5fdb   ; X de la ventana, en losetas, byte bajo, a A
 	and 01fh		;5fdc   ; X de la ventana, en losetas, byte bajo: solo los bits de 0x1F
 	ld e,a			;5fde   ; X de la ventana, en losetas, byte bajo, a E
-	ld (08df7h),a		;5fdf   ; guarda fila dentro de la primera pantalla
-	ld (08e07h),a		;5fe2   ; guarda filas de la primera pantalla
+	ld (08df7h),a		;5fdf   ; guarda primera columna de la pantalla de arriba a la izquierda
+	ld (08e07h),a		;5fe2   ; guarda primera columna de la pantalla de abajo a la izquierda
 	add a,b			;5fe5   ; X de la ventana, en losetas, byte bajo + B
-	ld (08df9h),a		;5fe6   ; guarda alto del trozo en la primera pantalla
-	ld (08e09h),a		;5fe9   ; guarda filas que faltan
+	ld (08df9h),a		;5fe6   ; guarda hasta que columna de la pantalla de arriba a la izquierda
+	ld (08e09h),a		;5fe9   ; guarda hasta que columna de la pantalla de abajo a la izquierda
 	ld a,020h		;5fec   ; 0x20 menos X de la ventana, en losetas, byte bajo
 	sub e			;5fee   ; 0x20 menos X de la ventana - X de la ventana, en losetas, byte bajo
-	ld (08e03h),a		;5fef   ; guarda la pantalla de abajo
-	ld (08e13h),a		;5ff2   ; guarda fila de la pantalla
+	ld (08e03h),a		;5fef   ; guarda columna del mapa donde cae la pantalla de arriba a la derecha
+	ld (08e13h),a		;5ff2   ; guarda columna del mapa donde cae la pantalla de abajo a la derecha
 	call entre_32		;5ff5   ; A, HL entre 32
 	pop de			;5ff8   ; DE, con lo que habia en HL
 	add hl,de			;5ff9   ; HL + DE
 	add hl,hl			;5ffa   ; x 2: A, HL entre 32
 	ld de,(076b5h)		;5ffb   ; la tabla de pantallas
 	add hl,de			;5fff   ; HL + la tabla de pantallas
-	ld (08df5h),hl		;6000   ; guarda cuantas pantallas caen a lo ancho
+	ld (08df5h),hl		;6000   ; guarda donde esta la pantalla de arriba a la izquierda
 	call pantallas_de_al_lado		;6003   ; las de la derecha
-	ld a,(08dfah)		;6006   ; ancho del trozo en la primera pantalla
-	sub 021h		;6009   ; ancho del trozo en la primera pantalla - 0x21
-	jr c,que_pantallas_1		;600b   ; si: adelante, a 0x6028: lo que lleva montado a lo alto
-	inc a			;600d   ; ancho del trozo en la primera pantalla + 1
-	ld (08e0ah),a		;600e   ; guarda filas de la pantalla de abajo
-	ld (08e12h),a		;6011   ; guarda alto del trozo que falta
-	xor a			;6014   ; A a cero, para fila del mapa en la pantalla de abajo
-	ld (08e08h),a		;6015   ; guarda fila del mapa en la pantalla de abajo
-	ld (08e10h),a		;6018   ; guarda fila del trozo
-	ld de,(08df5h)		;601b   ; cuantas pantallas caen a lo ancho
+	ld a,(08dfah)		;6006   ; hasta que fila de la pantalla de arriba a la izquierda
+	sub 021h		;6009   ; hasta que fila de la pantalla de arriba a la - 0x21
+	jr c,que_pantallas_1		;600b   ; si: adelante, a 0x6028: donde esta la pantalla de abajo a la derecha
+	inc a			;600d   ; hasta que fila de la pantalla de arriba a la + 1
+	ld (08e0ah),a		;600e   ; guarda hasta que fila de la pantalla de abajo a la izquierda
+	ld (08e12h),a		;6011   ; guarda hasta que fila de la pantalla de abajo a la derecha
+	xor a			;6014   ; A a cero, para primera fila de la pantalla de abajo
+	ld (08e08h),a		;6015   ; guarda primera fila de la pantalla de abajo a la izquierda
+	ld (08e10h),a		;6018   ; guarda primera fila de la pantalla de abajo a la derecha
+	ld de,(08df5h)		;601b   ; donde esta la pantalla de arriba a la izquierda
 	ld hl,(076b1h)		;601f   ; pantallas a lo ancho
 	add hl,hl			;6022   ; x 2: pantallas a lo ancho
-	add hl,de			;6023   ; pantallas a lo ancho + cuantas pantallas caen a lo ancho
-	ld (08e05h),hl		;6024   ; guarda la pantalla que se monta
+	add hl,de			;6023   ; pantallas a lo ancho + donde esta la pantalla de arriba a la
+	ld (08e05h),hl		;6024   ; guarda donde esta la pantalla de abajo a la izquierda
 	ret			;6027   ; fin de que_pantallas
 que_pantallas_1:
-	xor a			;6028   ; A a cero, para lo que lleva montado a lo alto
-	ld (08e0eh),a		;6029   ; guarda lo que lleva montado a lo alto
-	ld (08e06h),a		;602c   ; guarda lo que lleva montado a lo ancho
+	xor a			;6028   ; A a cero, para donde esta la pantalla de abajo a la derecha
+	ld (08e0eh),a		;6029   ; guarda donde esta la pantalla de abajo a la derecha, byte alto
+	ld (08e06h),a		;602c   ; guarda donde esta la pantalla de abajo a la izquierda, byte alto
 	ret			;602f   ; fin de que_pantallas
 pantallas_de_al_lado:		; Las de la derecha
-	ld a,(08df9h)		;6030   ; alto del trozo en la primera pantalla
-	sub 021h		;6033   ; alto del trozo en la primera pantalla - 0x21
-	jr c,pantallas_de_al_lado_1		;6035   ; si: adelante, a 0x6058: columna del mapa en la segunda pantalla
-	inc a			;6037   ; alto del trozo en la primera pantalla + 1
-	ld (08e01h),a		;6038   ; guarda ancho en la segunda pantalla
-	ld (08e11h),a		;603b   ; guarda ancho del trozo que falta
-	xor a			;603e   ; A a cero, para columna dentro de la segunda pantalla
-	ld (08dffh),a		;603f   ; guarda columna dentro de la segunda pantalla
-	ld (08e0fh),a		;6042   ; guarda columna del trozo
-	ld de,(08df5h)		;6045   ; cuantas pantallas caen a lo ancho
-	inc de			;6049   ; DE al byte siguiente de cuantas pantallas caen a lo ancho
-	inc de			;604a   ; DE al byte siguiente de cuantas pantallas caen a lo ancho
-	ld (08dfdh),de		;604b   ; guarda columna del trozo en la segunda pantalla
+	ld a,(08df9h)		;6030   ; hasta que columna de la pantalla de arriba a la izquierda
+	sub 021h		;6033   ; hasta que columna de la pantalla de arriba a la - 0x21
+	jr c,pantallas_de_al_lado_1		;6035   ; si: adelante, a 0x6058: donde esta la pantalla de arriba
+	inc a			;6037   ; hasta que columna de la pantalla de arriba a la + 1
+	ld (08e01h),a		;6038   ; guarda hasta que columna de la pantalla de arriba a la derecha
+	ld (08e11h),a		;603b   ; guarda hasta que columna de la pantalla de abajo a la derecha
+	xor a			;603e   ; A a cero, para primera columna de la pantalla de arriba
+	ld (08dffh),a		;603f   ; guarda primera columna de la pantalla de arriba a la derecha
+	ld (08e0fh),a		;6042   ; guarda primera columna de la pantalla de abajo a la derecha
+	ld de,(08df5h)		;6045   ; donde esta la pantalla de arriba a la izquierda
+	inc de			;6049   ; DE al byte siguiente de donde esta la pantalla de arriba
+	inc de			;604a   ; DE al byte siguiente de donde esta la pantalla de arriba
+	ld (08dfdh),de		;604b   ; guarda donde esta la pantalla de arriba a la derecha
 	ld hl,(076b1h)		;604f   ; pantallas a lo ancho
 	add hl,hl			;6052   ; x 2: pantallas a lo ancho
-	add hl,de			;6053   ; pantallas a lo ancho + cuantas pantallas caen a lo ancho
-	ld (08e0dh),hl		;6054   ; guarda alto del trozo, otra vez
+	add hl,de			;6053   ; pantallas a lo ancho + donde esta la pantalla de arriba a la
+	ld (08e0dh),hl		;6054   ; guarda donde esta la pantalla de abajo a la derecha
 	ret			;6057   ; fin de pantallas_de_al_lado
 pantallas_de_al_lado_1:
-	xor a			;6058   ; A a cero, para columna del mapa en la segunda pantalla
-	ld (08dfeh),a		;6059   ; guarda columna del mapa en la segunda pantalla
-	ld (08e0eh),a		;605c   ; guarda lo que lleva montado a lo alto
+	xor a			;6058   ; A a cero, para donde esta la pantalla de arriba a la derecha
+	ld (08dfeh),a		;6059   ; guarda donde esta la pantalla de arriba a la derecha, byte alto
+	ld (08e0eh),a		;605c   ; guarda donde esta la pantalla de abajo a la derecha, byte alto
 	ret			;605f   ; fin de pantallas_de_al_lado
 pon_piezas:		; Las piezas de una pantalla, una a una
 	push hl			;6060   ; HL pasa a IX
@@ -4109,8 +4109,8 @@ pon_piezas_1:
 	call lee_pieza		;6066   ; sitio, tamano y dibujo de una pieza
 	bit 7,h		;6069   ; bit 7 de H?
 	jr nz,pon_piezas_2		;606b   ; si: adelante, a 0x6080: donde sigue la lista de piezas
-	ld (08d98h),hl		;606d   ; guarda pantalla del nivel, o ancho de la pieza
-	ld (08d9ah),hl		;6070   ; guarda lo que se salta en el mapa
+	ld (08d98h),hl		;606d   ; guarda la primera fila de la pieza, desde la columna que toca
+	ld (08d9ah),hl		;6070   ; guarda la fila de la pieza por la que se empieza
 	call corta_a_lo_ancho		;6073   ; cuanto se ve a lo ancho
 	call nc,corta_a_lo_alto		;6076   ; cuanto se ve a lo alto
 	push ix		;6079   ; guarda IX mientras llama a pon_pieza
@@ -4136,9 +4136,9 @@ lee_pieza:		; Sitio, tamano y dibujo de una pieza
 	res 6,h		;609f   ; quita: pisa suelo
 	call quita_signo		;60a1   ; los desplazamientos, con su signo
 	ld a,(ix+002h)		;60a4   ; marcas de orden
-	ld (08ddfh),a		;60a7   ; guarda fila de la pieza o la figura
+	ld (08ddfh),a		;60a7   ; guarda ancho de la pieza o la figura
 	ld a,(ix+003h)		;60aa   ; estado
-	ld (08ddeh),a		;60ad   ; guarda columna de la pieza o la figura
+	ld (08ddeh),a		;60ad   ; guarda alto de la pieza o la figura
 	ld hl,00006h		;60b0
 	ld (08d9ch),hl		;60b3   ; guarda donde sigue la lista de piezas
 	ld l,(ix+004h)		;60b6   ; cuadros de esta postura
@@ -4157,57 +4157,57 @@ lee_pieza_1:
 	ld h,(ix+003h)		;60d4   ; estado
 fila_de_la_pieza:		; La fila donde va la pieza
 	ld (08d9eh),hl		;60d7   ; guarda la pieza
-	ld a,(hl)			;60da   ; lee el byte que toca: fila de la pieza o la figura
-	ld (08ddfh),a		;60db   ; guarda fila de la pieza o la figura
+	ld a,(hl)			;60da   ; lee el byte que toca: ancho de la pieza o la figura
+	ld (08ddfh),a		;60db   ; guarda ancho de la pieza o la figura
 	inc hl			;60de   ; HL al byte siguiente, que es el que toca
-	ld a,(hl)			;60df   ; lee el byte que toca: columna de la pieza o la figura
-	ld (08ddeh),a		;60e0   ; guarda columna de la pieza o la figura
+	ld a,(hl)			;60df   ; lee el byte que toca: alto de la pieza o la figura
+	ld (08ddeh),a		;60e0   ; guarda alto de la pieza o la figura
 	inc hl			;60e3   ; HL al byte siguiente, para la proxima
 	ret			;60e4   ; fin de fila_de_la_pieza
 quita_signo:		; Los desplazamientos, con su signo
 	ld a,l			;60e5
 	bit 7,a		;60e6   ; bit 7 de A?
-	jr z,quita_signo_1		;60e8   ; no: adelante, a 0x60EE: filas que se quedan fuera por arriba
+	jr z,quita_signo_1		;60e8   ; no: adelante, a 0x60EE: columna de la pieza en su pantalla
 	and 07fh		;60ea   ; A: solo los bits de 0x7F
 	neg		;60ec   ; A, con el signo cambiado
 quita_signo_1:
-	ld (08de8h),a		;60ee   ; guarda filas que se quedan fuera por arriba
+	ld (08de8h),a		;60ee   ; guarda columna de la pieza en su pantalla
 	ld a,h			;60f1
 	bit 7,a		;60f2   ; bit 7 de A?
-	jr z,quita_signo_2		;60f4   ; no: adelante, a 0x60FA: alto del trozo
+	jr z,quita_signo_2		;60f4   ; no: adelante, a 0x60FA: fila de la pieza en su pantalla
 	and 07fh		;60f6   ; A: solo los bits de 0x7F
 	neg		;60f8   ; A, con el signo cambiado
 quita_signo_2:
-	ld (08deah),a		;60fa   ; guarda alto del trozo
+	ld (08deah),a		;60fa   ; guarda fila de la pieza en su pantalla
 	ret			;60fd   ; fin de quita_signo
 pon_pieza:		; Copia la pieza al mapa, recortada
 	ld iy,(08d9eh)		;60fe   ; la pieza
 	ld hl,00000h		;6102
-	ld (08da0h),hl		;6105   ; guarda alto de la pieza
-	ld a,(08deah)		;6108   ; alto del trozo
-	sub b			;610b   ; alto del trozo - B
+	ld (08da0h),hl		;6105   ; guarda fila de la pieza que toca, si se repite
+	ld a,(08deah)		;6108   ; fila de la pieza en su pantalla
+	sub b			;610b   ; fila de la pieza en su pantalla - B
 	jp p,pon_pieza_1		;610c   ; si es positivo, por el otro lado
 	neg		;610f   ; A, con el signo cambiado
 	call empieza_en_fila		;6111   ; por que fila de la pieza se empieza
 	ld d,000h		;6114
 	ld a,(iy+000h)		;6116   ; marcas
 	call multiplica		;6119   ; HL = A x DE
-	push hl			;611c   ; guarda HL: hace falta para otra cosa (lo que se salta en el mapa)
-	ld de,(08d9ah)		;611d   ; lo que se salta en el mapa
-	add hl,de			;6121   ; el producto + lo que se salta en el mapa
-	ld (08d9ah),hl		;6122   ; guarda lo que se salta en el mapa
-	pop hl			;6125   ; HL otra vez: filas que se quedan fuera por arriba
+	push hl			;611c   ; guarda HL: hace falta para otra cosa (la fila de la pieza)
+	ld de,(08d9ah)		;611d   ; la fila de la pieza por la que se empieza
+	add hl,de			;6121   ; el producto + la fila de la pieza por la que se
+	ld (08d9ah),hl		;6122   ; guarda la fila de la pieza por la que se empieza
+	pop hl			;6125   ; HL otra vez: columna de la pieza en su pantalla
 pon_pieza_1:
-	ld a,(08de8h)		;6126   ; filas que se quedan fuera por arriba
-	sub c			;6129   ; filas que se quedan fuera por arriba - C
+	ld a,(08de8h)		;6126   ; columna de la pieza en su pantalla
+	sub c			;6129   ; columna de la pieza en su pantalla - C
 	jp p,pon_pieza_2		;612a   ; si es positivo, por el otro lado
 	neg		;612d   ; A, con el signo cambiado
 	call empieza_en_columna		;612f   ; por que columna de la pieza se empieza
 	ld d,000h		;6132   ; D a cero: solo cuenta E
-	push hl			;6134   ; guarda HL: hace falta para otra cosa (pantalla del nivel, o ancho de la pieza)
-	ld hl,(08d98h)		;6135   ; pantalla del nivel, o ancho de la pieza
-	add hl,de			;6138   ; pantalla del nivel, o ancho de la pieza + DE
-	ld (08d98h),hl		;6139   ; guarda pantalla del nivel, o ancho de la pieza
+	push hl			;6134   ; guarda HL: hace falta para otra cosa (la primera fila de la pieza)
+	ld hl,(08d98h)		;6135   ; la primera fila de la pieza, desde la columna que toca
+	add hl,de			;6138   ; la primera fila de la pieza + DE
+	ld (08d98h),hl		;6139   ; guarda la primera fila de la pieza, desde la columna que toca
 	pop hl			;613c   ; HL otra vez: la pieza
 	add hl,de			;613d   ; HL + DE
 pon_pieza_2:
@@ -4217,15 +4217,15 @@ pon_pieza_2:
 	add hl,de			;6144   ; HL + la pieza
 	push hl			;6145   ; guarda HL mientras llama a multiplica
 	ld hl,00000h		;6146
-	ld a,(08de1h)		;6149   ; ancho de la pieza o la figura
-	or a			;614c   ; ancho de la pieza o la figura: es cero?
-	jr z,pon_pieza_3		;614d   ; si: adelante, a 0x6156: alto de la pieza o la figura
+	ld a,(08de1h)		;6149   ; fila donde empieza lo que se ve
+	or a			;614c   ; fila donde empieza lo que se ve: es cero?
+	jr z,pon_pieza_3		;614d   ; si: adelante, a 0x6156: columna donde empieza lo que se ve
 	ld d,h			;614f
-	ld e,a			;6150   ; ancho de la pieza o la figura, a E
+	ld e,a			;6150   ; fila donde empieza lo que se ve, a E
 	ld a,020h		;6151   ; por cuanto: 0x20
 	call multiplica		;6153   ; HL = A x DE
 pon_pieza_3:
-	ld de,(08de0h)		;6156   ; alto de la pieza o la figura
+	ld de,(08de0h)		;6156   ; columna donde empieza lo que se ve
 	ld d,000h		;615a   ; D a cero: solo cuenta E
 	add hl,de			;615c   ; el producto + DE
 	ex de,hl			;615d   ; HL pasa a DE, y al reves
@@ -4237,17 +4237,17 @@ pon_pieza_3:
 	ld a,(08de3h)		;6169   ; filas que se ven
 	ld c,a			;616c   ; filas que se ven, a C
 	ld ix,(08d9eh)		;616d   ; la pieza
-	jp resto_5		;6171   ; adelante, a 0x61C4: ancho de la pieza
+	jp resto_5		;6171   ; adelante, a 0x61C4: columna de la pieza que toca, si se repite
 empieza_en_fila:		; Por que fila de la pieza se empieza
 	bit 6,(ix+001h)		;6174   ; pisa suelo?
 	jr z,empieza_en_fila_2		;6178   ; no: adelante, a 0x6189
 	cp (iy+001h)		;617a   ; marcas de lado y suelo
-	jr c,empieza_en_fila_1		;617d   ; si: adelante, a 0x6186: alto de la pieza
+	jr c,empieza_en_fila_1		;617d   ; si: adelante, a 0x6186: fila de la pieza que toca, si se repite
 	ld e,a			;617f
 	ld a,(iy+001h)		;6180   ; marcas de lado y suelo
 	call resto		;6183   ; A entre el lado de la pieza
 empieza_en_fila_1:
-	ld (08da0h),a		;6186   ; guarda alto de la pieza
+	ld (08da0h),a		;6186   ; guarda fila de la pieza que toca, si se repite
 empieza_en_fila_2:
 	ld e,a			;6189
 	ret			;618a   ; fin de empieza_en_fila
@@ -4255,12 +4255,12 @@ empieza_en_columna:		; Por que columna de la pieza se empieza
 	bit 6,(ix+000h)		;618b   ; nacida aqui, sin mirar la ventana?
 	jr z,empieza_en_columna_2		;618f   ; no: adelante, a 0x61A0
 	cp (iy+000h)		;6191   ; marcas
-	jr c,empieza_en_columna_1		;6194   ; si: adelante, a 0x619D: ancho de la pieza
+	jr c,empieza_en_columna_1		;6194   ; si: adelante, a 0x619D: columna de la pieza que toca, si se repite
 	ld e,a			;6196
 	ld a,(iy+000h)		;6197   ; marcas
 	call resto		;619a   ; A entre el lado de la pieza
 empieza_en_columna_1:
-	ld (08da1h),a		;619d   ; guarda ancho de la pieza
+	ld (08da1h),a		;619d   ; guarda columna de la pieza que toca, si se repite
 empieza_en_columna_2:
 	ld e,a			;61a0
 	ret			;61a1   ; fin de empieza_en_columna
@@ -4297,64 +4297,64 @@ resto_5:
 	ld e,a			;61c7   ; 0x20 menos columnas que se ven - columnas que se, a E
 	ld d,000h		;61c8
 resto_6:
-	ld a,(08da1h)		;61ca   ; ancho de la pieza
+	ld a,(08da1h)		;61ca   ; columna de la pieza que toca, si se repite
 	push bc			;61cd   ; guarda BC: el bucle lo gasta
 	push hl			;61ce   ; guarda HL: el bucle lo gasta
 	push af			;61cf   ; guarda A y banderas: el bucle lo gasta
 resto_7:
 	ld a,(hl)			;61d0   ; lee el byte que toca
 	or a			;61d1   ; A es cero?
-	jr z,resto_8		;61d2   ; si: adelante, a 0x61D7: ancho de la pieza
+	jr z,resto_8		;61d2   ; si: adelante, a 0x61D7: columna de la pieza que toca, si se repite
 	ld (iy+000h),a		;61d4   ; guarda marcas
 resto_8:
 	inc hl			;61d7   ; HL al byte siguiente, para la proxima
 	inc iy		;61d8   ; IY al byte siguiente: marcas
-	ld a,(08da1h)		;61da   ; ancho de la pieza
-	inc a			;61dd   ; ancho de la pieza + 1
+	ld a,(08da1h)		;61da   ; columna de la pieza que toca, si se repite
+	inc a			;61dd   ; columna de la pieza que toca, si se repite + 1
 	cp (ix+000h)		;61de   ; marcas
-	jr nz,resto_9		;61e1   ; no: adelante, a 0x61E7: ancho de la pieza
-	ld hl,(08d9ah)		;61e3   ; lo que se salta en el mapa
-	xor a			;61e6   ; A a cero, para ancho de la pieza
+	jr nz,resto_9		;61e1   ; no: adelante, a 0x61E7: columna de la pieza que toca, si se repite
+	ld hl,(08d9ah)		;61e3   ; la fila de la pieza por la que se empieza
+	xor a			;61e6   ; A a cero, para columna de la pieza que toca, si se repite
 resto_9:
-	ld (08da1h),a		;61e7   ; guarda ancho de la pieza
+	ld (08da1h),a		;61e7   ; guarda columna de la pieza que toca, si se repite
 	djnz resto_7		;61ea   ; repite desde 0x61D0, B vueltas: marcas
-	pop af			;61ec   ; A y banderas otra vez: ancho de la pieza
-	ld (08da1h),a		;61ed   ; guarda ancho de la pieza
+	pop af			;61ec   ; A y banderas otra vez: columna de la pieza que toca, si se repite
+	ld (08da1h),a		;61ed   ; guarda columna de la pieza que toca, si se repite
 	add iy,de		;61f0   ; IY + DE
-	ld a,(08da0h)		;61f2   ; alto de la pieza
-	inc a			;61f5   ; alto de la pieza + 1
+	ld a,(08da0h)		;61f2   ; fila de la pieza que toca, si se repite
+	inc a			;61f5   ; fila de la pieza que toca, si se repite + 1
 	cp (ix+001h)		;61f6   ; marcas de lado y suelo
-	jr nz,resto_10		;61f9   ; no: adelante, a 0x6210: alto de la pieza
-	xor a			;61fb   ; A a cero, para alto de la pieza
-	ld (08da0h),a		;61fc   ; guarda alto de la pieza
+	jr nz,resto_10		;61f9   ; no: adelante, a 0x6210: fila de la pieza que toca, si se repite
+	xor a			;61fb   ; A a cero, para fila de la pieza que toca, si se repite
+	ld (08da0h),a		;61fc   ; guarda fila de la pieza que toca, si se repite
 	pop hl			;61ff   ; HL otra vez: la pieza
 	ld hl,(08d9eh)		;6200   ; la pieza
 	inc hl			;6203   ; HL al byte siguiente de la pieza
 	inc hl			;6204   ; HL al byte siguiente de la pieza
-	ld (08d9ah),hl		;6205   ; guarda lo que se salta en el mapa
-	ld hl,(08d98h)		;6208   ; pantalla del nivel, o ancho de la pieza
+	ld (08d9ah),hl		;6205   ; guarda la fila de la pieza por la que se empieza
+	ld hl,(08d98h)		;6208   ; la primera fila de la pieza, desde la columna que toca
 	pop bc			;620b   ; BC otra vez, como en 0x61CD
 	dec c			;620c
-	jr nz,resto_6		;620d   ; no: atras, a 0x61CA: ancho de la pieza
+	jr nz,resto_6		;620d   ; no: atras, a 0x61CA: columna de la pieza que toca, si se repite
 	ret			;620f   ; fin de resto
 resto_10:
-	ld (08da0h),a		;6210   ; guarda alto de la pieza
+	ld (08da0h),a		;6210   ; guarda fila de la pieza que toca, si se repite
 	ld c,(ix+000h)		;6213   ; marcas
-	ld hl,(08d9ah)		;6216   ; lo que se salta en el mapa
-	add hl,bc			;6219   ; lo que se salta en el mapa + BC
-	ld (08d9ah),hl		;621a   ; guarda lo que se salta en el mapa
+	ld hl,(08d9ah)		;6216   ; la fila de la pieza por la que se empieza
+	add hl,bc			;6219   ; la fila de la pieza por la que se + BC
+	ld (08d9ah),hl		;621a   ; guarda la fila de la pieza por la que se empieza
 	pop hl			;621d   ; saca HL, que se guardo antes de llegar aqui
 	add hl,bc			;621e   ; HL + BC
 	pop bc			;621f   ; saca BC, que se guardo antes de llegar aqui
 	dec c			;6220
-	jr nz,resto_6		;6221   ; no: atras, a 0x61CA: ancho de la pieza
+	jr nz,resto_6		;6221   ; no: atras, a 0x61CA: columna de la pieza que toca, si se repite
 	ret			;6223   ; fin de resto
 corta_a_lo_ancho:		; Cuanto se ve a lo ancho; acarreo si nada
-	ld hl,(08ddeh)		;6224   ; columna de la pieza o la figura
-	ld a,(08de8h)		;6227   ; filas que se quedan fuera por arriba
-	sub c			;622a   ; filas que se quedan fuera por arriba - C
+	ld hl,(08ddeh)		;6224   ; alto de la pieza o la figura
+	ld a,(08de8h)		;6227   ; columna de la pieza en su pantalla
+	sub c			;622a   ; columna de la pieza en su pantalla - C
 	jp p,corta_a_lo_ancho_1		;622b   ; si es positivo, por el otro lado
-	add a,h			;622e   ; A + columna de la pieza o la figura
+	add a,h			;622e   ; A + alto de la pieza o la figura, byte alto
 	scf			;622f   ; acarreo: corta_a_lo_ancho dice que no
 	ret m			;6230   ; sale de corta_a_lo_ancho si negativo
 	ret z			;6231   ; sale de corta_a_lo_ancho si es cero
@@ -4363,10 +4363,10 @@ corta_a_lo_ancho:		; Cuanto se ve a lo ancho; acarreo si nada
 	jr corta_a_lo_ancho_2		;6235   ; adelante, a 0x623E
 corta_a_lo_ancho_1:
 	ld l,a			;6237
-	ld a,(08de8h)		;6238   ; filas que se quedan fuera por arriba
-	cp e			;623b   ; filas que se quedan fuera por arriba, contra E
+	ld a,(08de8h)		;6238   ; columna de la pieza en su pantalla
+	cp e			;623b   ; columna de la pieza en su pantalla, contra E
 	ccf			;623c   ; el acarreo, del reves: ahora avisa de lo contrario
-	ret c			;623d   ; sale de corta_a_lo_ancho si hay acarreo: filas que se quedan fuera por arriba
+	ret c			;623d   ; sale de corta_a_lo_ancho si hay acarreo: columna de la pieza en su pantalla
 corta_a_lo_ancho_2:
 	ld a,e			;623e
 	sub l			;623f
@@ -4376,16 +4376,16 @@ corta_a_lo_ancho_2:
 	ld a,h			;6244
 corta_a_lo_ancho_3:
 	ld (08de2h),a		;6245   ; guarda columnas que se ven
-	ld a,(08de7h)		;6248   ; columnas que se quedan fuera por la izquierda
-	add a,l			;624b   ; columnas que se quedan fuera por la + L
-	ld (08de0h),a		;624c   ; guarda alto de la pieza o la figura
+	ld a,(08de7h)		;6248   ; X de la figura, o columna del mapa donde se monta
+	add a,l			;624b   ; X de la figura + L
+	ld (08de0h),a		;624c   ; guarda columna donde empieza lo que se ve
 	ret			;624f   ; fin de corta_a_lo_ancho
 corta_a_lo_alto:		; Cuanto se ve a lo alto; acarreo si nada
-	ld hl,(08ddeh)		;6250   ; columna de la pieza o la figura
-	ld a,(08deah)		;6253   ; alto del trozo
-	sub b			;6256   ; alto del trozo - B
+	ld hl,(08ddeh)		;6250   ; alto de la pieza o la figura
+	ld a,(08deah)		;6253   ; fila de la pieza en su pantalla
+	sub b			;6256   ; fila de la pieza en su pantalla - B
 	jp p,corta_a_lo_alto_1		;6257   ; si es positivo, por el otro lado
-	add a,l			;625a   ; A + columna de la pieza o la figura
+	add a,l			;625a   ; A + alto de la pieza o la figura, byte bajo
 	scf			;625b   ; acarreo: corta_a_lo_alto dice que no
 	ret m			;625c   ; sale de corta_a_lo_alto si negativo
 	ret z			;625d   ; sale de corta_a_lo_alto si es cero
@@ -4394,10 +4394,10 @@ corta_a_lo_alto:		; Cuanto se ve a lo alto; acarreo si nada
 	jr corta_a_lo_alto_2		;6261   ; adelante, a 0x626A
 corta_a_lo_alto_1:
 	ld h,a			;6263
-	ld a,(08deah)		;6264   ; alto del trozo
-	cp d			;6267   ; alto del trozo, contra D
+	ld a,(08deah)		;6264   ; fila de la pieza en su pantalla
+	cp d			;6267   ; fila de la pieza en su pantalla, contra D
 	ccf			;6268   ; el acarreo, del reves: ahora avisa de lo contrario
-	ret c			;6269   ; sale de corta_a_lo_alto si hay acarreo: alto del trozo
+	ret c			;6269   ; sale de corta_a_lo_alto si hay acarreo: fila de la pieza en su pantalla
 corta_a_lo_alto_2:
 	ld a,d			;626a
 	sub b			;626b
@@ -4407,9 +4407,9 @@ corta_a_lo_alto_2:
 	ld a,l			;6270
 corta_a_lo_alto_3:
 	ld (08de3h),a		;6271   ; guarda filas que se ven
-	ld a,(08de9h)		;6274   ; ancho del trozo
-	add a,h			;6277   ; ancho del trozo + H
-	ld (08de1h),a		;6278   ; guarda ancho de la pieza o la figura
+	ld a,(08de9h)		;6274   ; Y de la figura, o fila del mapa donde se monta
+	add a,h			;6277   ; Y de la figura + H
+	ld (08de1h),a		;6278   ; guarda fila donde empieza lo que se ve
 	ret			;627b   ; fin de corta_a_lo_alto
 entre_32:		; A, HL entre 32
 	ld a,l			;627c
@@ -6114,7 +6114,7 @@ pinta_personaje_5:
 	ld l,(ix+00ch)		;7c8d   ; Y
 	ld h,(ix+00dh)		;7c90   ; Y, byte alto
 	add hl,bc			;7c93   ; HL + BC
-	ld (08de9h),hl		;7c94   ; guarda ancho del trozo
+	ld (08de9h),hl		;7c94   ; guarda Y de la figura, o fila del mapa donde se monta
 	pop bc			;7c97   ; BC otra vez, como en 0x7C84
 	ld b,000h		;7c98
 	bit 7,c		;7c9a   ; bit 7 de C?
@@ -6123,7 +6123,7 @@ pinta_personaje_5:
 pinta_personaje_6:
 	call x_en_cuartos		;7c9f   ; la X, de cuatro en cuatro puntos
 	add hl,bc			;7ca2   ; HL + BC
-	ld (08de7h),hl		;7ca3   ; guarda columnas que se quedan fuera por la izquierda
+	ld (08de7h),hl		;7ca3   ; guarda X de la figura, o columna del mapa donde se monta
 	ld l,(iy+003h)		;7ca6   ; estado
 	ld h,(iy+004h)		;7ca9   ; cuadros de esta postura
 	ld a,e			;7cac
@@ -6177,15 +6177,15 @@ pinta_parte:		; Una parte de la figura, recortada
 	push de			;7cfb   ; guarda DE mientras llama a multiplica
 	ld hl,00000h		;7cfc
 	ld de,(08de3h)		;7cff   ; filas que se ven
-	ld a,(08ddeh)		;7d03   ; columna de la pieza o la figura
-	sub e			;7d06   ; columna de la pieza o la figura - filas que se ven, byte bajo
+	ld a,(08ddeh)		;7d03   ; alto de la pieza o la figura
+	sub e			;7d06   ; alto de la pieza o la figura - filas que se ven, byte bajo
 	jr z,pinta_parte_2		;7d07   ; si: adelante, a 0x7D27: columnas que se ven
 	set 7,(ix+002h)		;7d09   ; pone el bit 7: marcas de orden
-	ex af,af'			;7d0d   ; guarda A en el otro juego: ancho de la pieza o la figura
-	ld a,(08de1h)		;7d0e   ; ancho de la pieza o la figura
-	or a			;7d11   ; ancho de la pieza o la figura: es cero?
+	ex af,af'			;7d0d   ; guarda A en el otro juego: fila donde empieza lo que se ve
+	ld a,(08de1h)		;7d0e   ; fila donde empieza lo que se ve
+	or a			;7d11   ; fila donde empieza lo que se ve: es cero?
 	jr nz,pinta_parte_2		;7d12   ; no: adelante, a 0x7D27: columnas que se ven
-	ld de,(08ddfh)		;7d14   ; fila de la pieza o la figura
+	ld de,(08ddfh)		;7d14   ; ancho de la pieza o la figura
 	ld d,000h		;7d18
 	ld a,(08df4h)		;7d1a   ; encima o con mascara
 	bit 4,a		;7d1d   ; bit 4 de encima o con mascara?
@@ -6196,33 +6196,33 @@ pinta_parte_1:
 	call multiplica		;7d24   ; HL = A x DE
 pinta_parte_2:
 	ld de,(08de2h)		;7d27   ; columnas que se ven
-	ld a,(08ddfh)		;7d2b   ; fila de la pieza o la figura
-	ld d,a			;7d2e   ; fila de la pieza o la figura, a D
-	dec d			;7d2f   ; fila de la pieza o la figura - 1
+	ld a,(08ddfh)		;7d2b   ; ancho de la pieza o la figura
+	ld d,a			;7d2e   ; ancho de la pieza o la figura, a D
+	dec d			;7d2f   ; ancho de la pieza o la figura - 1
 	ld bc,(08de4h)		;7d30   ; la figura va del reves
 	bit 7,c		;7d34   ; bit 7 de la figura va del reves, byte bajo?
 	jr z,pinta_parte_4		;7d36   ; no: adelante, a 0x7D4C: pone el bit 7: marcas de orden
-	sub e			;7d38   ; fila de la pieza o la figura - E
+	sub e			;7d38   ; ancho de la pieza o la figura - E
 	jr z,pinta_parte_3		;7d39   ; si: adelante, a 0x7D49
 	set 7,(ix+002h)		;7d3b   ; pone el bit 7: marcas de orden
 	ld e,a			;7d3f
-	ld a,(08de0h)		;7d40   ; alto de la pieza o la figura
-	or a			;7d43   ; alto de la pieza o la figura: es cero?
+	ld a,(08de0h)		;7d40   ; columna donde empieza lo que se ve
+	or a			;7d43   ; columna donde empieza lo que se ve: es cero?
 	jr nz,pinta_parte_3		;7d44   ; no: adelante, a 0x7D49
-	ld a,d			;7d46   ; fila de la pieza o la figura, a A
-	sub e			;7d47   ; fila de la pieza o la figura - E
+	ld a,d			;7d46   ; ancho de la pieza o la figura, a A
+	sub e			;7d47   ; ancho de la pieza o la figura - E
 	ld d,a			;7d48
 pinta_parte_3:
 	ld e,d			;7d49
 	jr pinta_parte_5		;7d4a   ; adelante, a 0x7D5A: encima o con mascara
 pinta_parte_4:
-	sub e			;7d4c   ; fila de la pieza o la figura - E
-	jr z,pinta_parte_7		;7d4d   ; si: adelante, a 0x7D6C: columna de la pieza o la figura
+	sub e			;7d4c   ; ancho de la pieza o la figura - E
+	jr z,pinta_parte_7		;7d4d   ; si: adelante, a 0x7D6C: alto de la pieza o la figura
 	set 7,(ix+002h)		;7d4f   ; pone el bit 7: marcas de orden
 	ld e,a			;7d53
-	ld a,(08de0h)		;7d54   ; alto de la pieza o la figura
-	or a			;7d57   ; alto de la pieza o la figura: es cero?
-	jr nz,pinta_parte_7		;7d58   ; no: adelante, a 0x7D6C: columna de la pieza o la figura
+	ld a,(08de0h)		;7d54   ; columna donde empieza lo que se ve
+	or a			;7d57   ; columna donde empieza lo que se ve: es cero?
+	jr nz,pinta_parte_7		;7d58   ; no: adelante, a 0x7D6C: alto de la pieza o la figura
 pinta_parte_5:
 	ld a,(08df4h)		;7d5a   ; encima o con mascara
 	bit 4,a		;7d5d   ; bit 4 de encima o con mascara?
@@ -6235,27 +6235,27 @@ pinta_parte_6:
 	ld d,000h		;7d69   ; D a cero: solo cuenta E
 	add hl,de			;7d6b   ; el producto + DE
 pinta_parte_7:
-	pop de			;7d6c   ; DE otra vez: columna de la pieza o la figura
+	pop de			;7d6c   ; DE otra vez: alto de la pieza o la figura
 	pop bc			;7d6d   ; BC, con lo que habia en HL
 	add hl,bc			;7d6e   ; el producto + BC
-	ld bc,(08ddeh)		;7d6f   ; columna de la pieza o la figura
+	ld bc,(08ddeh)		;7d6f   ; alto de la pieza o la figura
 	ld a,(08df4h)		;7d73   ; encima o con mascara
 	bit 4,a		;7d76   ; bit 4 de encima o con mascara?
 	jp z,elige_pintor		;7d78   ; no: que rutina pinta
-	srl b		;7d7b   ; columna de la pieza o la figura, byte alto: entre 2
+	srl b		;7d7b   ; alto de la pieza o la figura, byte alto: entre 2
 	jp elige_pintor		;7d7d   ; que rutina pinta
 recorta:		; Que trozo de la figura se ve; acarreo si nada
-	ld (08ddeh),bc		;7d80   ; guarda columna de la pieza o la figura
+	ld (08ddeh),bc		;7d80   ; guarda alto de la pieza o la figura
 	push hl			;7d84   ; guarda HL mientras llama a se_ve y dir_cuadro
 	call se_ve		;7d85   ; acarreo si no se ve
 	jr c,recorta_1		;7d88   ; si: adelante, a 0x7DA2
 	res 6,(ix+000h)		;7d8a   ; quita la marca: nacida aqui, sin mirar la ventana
 	bit 5,(ix+000h)		;7d8e   ; no se pinta?
 	jr nz,recorta_1		;7d92   ; si: adelante, a 0x7DA2
-	ld a,(08de1h)		;7d94   ; ancho de la pieza o la figura
-	ld b,a			;7d97   ; ancho de la pieza o la figura, a B
-	ld a,(08de0h)		;7d98   ; alto de la pieza o la figura
-	ld c,a			;7d9b   ; alto de la pieza o la figura, a C
+	ld a,(08de1h)		;7d94   ; fila donde empieza lo que se ve
+	ld b,a			;7d97   ; fila donde empieza lo que se ve, a B
+	ld a,(08de0h)		;7d98   ; columna donde empieza lo que se ve
+	ld c,a			;7d9b   ; columna donde empieza lo que se ve, a C
 	call dir_cuadro		;7d9c   ; DE, la direccion de B y C en el cuadro
 	pop hl			;7d9f   ; HL otra vez, como en 0x7D84
 	or a			;7da0   ; sin acarreo; Z si A es cero
@@ -6306,17 +6306,17 @@ pon_colores:		; Pone el color de la figura en las losetas que toca
 	exx			;7dd8   ; cambia al otro juego de registros: que color toca, segun la zona del nivel
 	call color_de_la_zona		;7dd9   ; que color toca, segun la zona del nivel
 	ld (08df3h),a		;7ddc   ; guarda el color de la figura
-	ld bc,(08de0h)		;7ddf   ; alto de la pieza o la figura
-	srl c		;7de3   ; entre 2: alto de la pieza o la figura
-	ex af,af'			;7de5   ; guarda A en el otro juego: ancho de la pieza o la figura
+	ld bc,(08de0h)		;7ddf   ; columna donde empieza lo que se ve
+	srl c		;7de3   ; entre 2: columna donde empieza lo que se ve
+	ex af,af'			;7de5   ; guarda A en el otro juego: fila donde empieza lo que se ve
 	ld h,000h		;7de6   ; H a cero, para multiplicar solo L
 	ld b,h			;7de8   ; H a cero, para multiplicar solo L, a B
-	ld a,(08de1h)		;7de9   ; ancho de la pieza o la figura
-	ld e,a			;7dec   ; ancho de la pieza o la figura, a E
-	and 0f8h		;7ded   ; ancho de la pieza o la figura: solo los bits de 0xF8
-	ld l,a			;7def   ; ancho de la pieza o la figura, a L
-	add hl,hl			;7df0   ; x 4: ancho de la pieza o la figura
-	add hl,hl			;7df1   ; x 4: ancho de la pieza o la figura
+	ld a,(08de1h)		;7de9   ; fila donde empieza lo que se ve
+	ld e,a			;7dec   ; fila donde empieza lo que se ve, a E
+	and 0f8h		;7ded   ; fila donde empieza lo que se ve: solo los bits de 0xF8
+	ld l,a			;7def   ; fila donde empieza lo que se ve, a L
+	add hl,hl			;7df0   ; x 4: fila donde empieza lo que se ve
+	add hl,hl			;7df1   ; x 4: fila donde empieza lo que se ve
 	add hl,bc			;7df2   ; HL + BC
 	ld bc,09387h		;7df3   ; los colores del cuadro
 	add hl,bc			;7df6   ; HL + los colores del cuadro
@@ -6326,19 +6326,19 @@ pon_colores:		; Pone el color de la figura en las losetas que toca
 	rra			;7dfd   ; columnas que se ven: a la derecha: el bit 0 sale al acarreo
 	adc a,000h		;7dfe   ; columnas que se ven + 0, con el acarreo
 	ld b,a			;7e00   ; columnas que se ven, a B
-	ld a,e			;7e01   ; ancho de la pieza o la figura, a A
-	and 007h		;7e02   ; ancho de la pieza o la figura: solo los bits de 7
+	ld a,e			;7e01   ; fila donde empieza lo que se ve, a A
+	and 007h		;7e02   ; fila donde empieza lo que se ve: solo los bits de 7
 	ld de,(08de3h)		;7e04   ; filas que se ven
-	add a,e			;7e08   ; ancho de la pieza o la figura + filas que se ven, byte bajo
-	ld c,a			;7e09   ; ancho de la pieza o la figura + filas que se ven, a C
-	and 007h		;7e0a   ; ancho de la pieza o la figura + filas que se ven: solo los bits de 7
+	add a,e			;7e08   ; fila donde empieza lo que se ve + filas que se ven, byte bajo
+	ld c,a			;7e09   ; fila donde empieza lo que se + filas que se ven, a C
+	and 007h		;7e0a   ; fila donde empieza lo que se + filas que se ven: solo los bits de 7
 	jr z,pon_colores_1		;7e0c   ; si: adelante, a 0x7E10
 	ld a,001h		;7e0e
 pon_colores_1:
-	srl c		;7e10   ; ancho de la pieza o la figura + filas que se ven: entre 2
-	srl c		;7e12   ; ancho de la pieza o la figura + filas que se ven: entre 2
-	srl c		;7e14   ; ancho de la pieza o la figura + filas que se ven: entre 2
-	add a,c			;7e16   ; A + ancho de la pieza o la figura + filas
+	srl c		;7e10   ; fila donde empieza lo que se + filas que se ven: entre 2
+	srl c		;7e12   ; fila donde empieza lo que se + filas que se ven: entre 2
+	srl c		;7e14   ; fila donde empieza lo que se + filas que se ven: entre 2
+	add a,c			;7e16   ; A + fila donde empieza lo que se + filas
 	ld c,a			;7e17
 	ld de,(08df3h)		;7e18   ; el color de la figura
 	ld d,e			;7e1c   ; el color de la figura, byte bajo, a D
@@ -6746,12 +6746,12 @@ pinta_h2:		; La otra media
 sitio_de_la_figura:		; Su X y su Y en el cuadro
 	ld l,(ix+00ch)		;8051   ; Y
 	ld h,(ix+00dh)		;8054   ; Y, byte alto
-	ld (08de9h),hl		;8057   ; guarda ancho del trozo
+	ld (08de9h),hl		;8057   ; guarda Y de la figura, o fila del mapa donde se monta
 x_en_cuartos:		; La X, de cuatro en cuatro puntos
 	ld l,(ix+00eh)		;805a   ; X
 	ld h,(ix+00fh)		;805d   ; X, byte alto
 	bit 7,h		;8060   ; bit 7 de X, byte alto?
-	jr z,x_en_cuartos_1		;8062   ; no: adelante, a 0x8067: columnas que se quedan fuera
+	jr z,x_en_cuartos_1		;8062   ; no: adelante, a 0x8067: X de la figura
 	inc hl			;8064   ; HL al byte siguiente, para la proxima
 	inc hl			;8065   ; HL al byte siguiente, para la proxima
 	inc hl			;8066   ; HL al byte siguiente, para la proxima
@@ -6760,7 +6760,7 @@ x_en_cuartos_1:
 	rr l		;8069   ; X: a la derecha, con el acarreo
 	sra h		;806b   ; X, byte alto: entre 2, con signo
 	rr l		;806d   ; X: a la derecha, con el acarreo
-	ld (08de7h),hl		;806f   ; guarda columnas que se quedan fuera por la izquierda
+	ld (08de7h),hl		;806f   ; guarda X de la figura, o columna del mapa donde se monta
 	ret			;8072   ; fin de x_en_cuartos
 vuelca_cuadro:		; Lleva a la VRAM los dibujos y los colores
 	exx			;8073   ; cambia al otro juego de registros: donde van los colores en la VRAM
@@ -6894,40 +6894,40 @@ se_ve:		; Acarreo si no se ve
 	ret c			;812f   ; sale de se_ve si se_ve_a_lo_ancho vuelve con C
 	jp se_ve_a_lo_alto		;8130   ; acarreo si no se ve a lo alto
 se_ve_a_lo_ancho:		; Acarreo si no se ve a lo ancho
-	ld hl,(08de7h)		;8133   ; columnas que se quedan fuera por la izquierda
+	ld hl,(08de7h)		;8133   ; X de la figura, o columna del mapa donde se monta
 	ld de,(08dd4h)		;8136   ; X de la ventana, en losetas
 	sla e		;813a   ; x 2: X de la ventana, en losetas
 	rl d		;813c   ; X de la ventana, en losetas, byte alto: a la izquierda, con el acarreo
 	xor a			;813e   ; A a cero, y sin acarreo
-	sbc hl,de		;813f   ; columnas que se quedan fuera por la - X de la ventana, en losetas
+	sbc hl,de		;813f   ; X de la figura - X de la ventana, en losetas
 	jp p,se_ve_a_lo_ancho_1		;8141   ; si es positivo, por el otro lado
-	ld de,(08ddfh)		;8144   ; fila de la pieza o la figura
+	ld de,(08ddfh)		;8144   ; ancho de la pieza o la figura
 	ld d,a			;8148
-	add hl,de			;8149   ; columnas que se quedan fuera por la + DE
+	add hl,de			;8149   ; X de la figura + DE
 	ccf			;814a   ; el acarreo, del reves: ahora avisa de lo contrario
 	ret c			;814b   ; sale de se_ve_a_lo_ancho si hay acarreo
-	ld a,l			;814c   ; columnas que se quedan fuera por la izquierda, a A
-	or a			;814d   ; columnas que se quedan fuera por la izquierda: es cero?
+	ld a,l			;814c   ; X de la figura, a A
+	or a			;814d   ; X de la figura: es cero?
 	scf			;814e   ; acarreo: se_ve_a_lo_ancho dice que no
 	ret z			;814f   ; sale de se_ve_a_lo_ancho si es cero
 	ld e,000h		;8150
 	jr se_ve_a_lo_ancho_2		;8152   ; adelante, a 0x8166: columnas que se ven
 se_ve_a_lo_ancho_1:
-	ex de,hl			;8154   ; HL pasa a DE: columnas que se quedan fuera por la izquierda
+	ex de,hl			;8154   ; HL pasa a DE: X de la figura
 	ld hl,(076cfh)		;8155   ; ancho de la ventana, en medias losetas
-	sbc hl,de		;8158   ; ancho de la ventana, en medias losetas - columnas que se quedan fuera por la
+	sbc hl,de		;8158   ; ancho de la ventana, en medias losetas - X de la figura
 	ret c			;815a   ; sale de se_ve_a_lo_ancho si hay acarreo: ancho de la ventana, en medias losetas
 	scf			;815b   ; acarreo: se_ve_a_lo_ancho dice que no
 	ret z			;815c   ; sale de se_ve_a_lo_ancho si es cero
 	ld a,l			;815d   ; ancho de la ventana, en medias losetas, byte bajo, a A
-	ld bc,(08ddfh)		;815e   ; fila de la pieza o la figura
-	cp c			;8162   ; ancho de la ventana, contra fila de la pieza o la figura, byte bajo
+	ld bc,(08ddfh)		;815e   ; ancho de la pieza o la figura
+	cp c			;8162   ; ancho de la ventana, contra ancho de la pieza o la figura, byte bajo
 	jr c,se_ve_a_lo_ancho_2		;8163   ; si: adelante, a 0x8166: columnas que se ven
-	ld a,c			;8165   ; fila de la pieza o la figura, byte bajo, a A
+	ld a,c			;8165   ; ancho de la pieza o la figura, byte bajo, a A
 se_ve_a_lo_ancho_2:
 	ld (08de2h),a		;8166   ; guarda columnas que se ven
-	ld a,e			;8169   ; columnas que se quedan fuera por la izquierda, a A
-	ld (08de0h),a		;816a   ; guarda alto de la pieza o la figura
+	ld a,e			;8169   ; X de la figura, a A
+	ld (08de0h),a		;816a   ; guarda columna donde empieza lo que se ve
 	or a			;816d   ; sin acarreo; Z si A es cero
 	ret			;816e   ; fin de se_ve_a_lo_ancho
 se_ve_a_lo_alto:		; Acarreo si no se ve a lo alto
@@ -6935,18 +6935,18 @@ se_ve_a_lo_alto:		; Acarreo si no se ve a lo alto
 	add hl,hl			;8172   ; x 8: Y de la ventana, en losetas
 	add hl,hl			;8173   ; x 8: Y de la ventana, en losetas
 	add hl,hl			;8174   ; x 8: Y de la ventana, en losetas
-	ld de,(08de9h)		;8175   ; ancho del trozo
+	ld de,(08de9h)		;8175   ; Y de la figura, o fila del mapa donde se monta
 	ex de,hl			;8179   ; HL pasa a DE: Y de la ventana, en losetas
 	xor a			;817a   ; A a cero, y sin acarreo
-	sbc hl,de		;817b   ; ancho del trozo - Y de la ventana, en losetas
+	sbc hl,de		;817b   ; Y de la figura - Y de la ventana, en losetas
 	jp p,se_ve_a_lo_alto_1		;817d   ; si es positivo, por el otro lado
-	ld de,(08ddeh)		;8180   ; columna de la pieza o la figura
+	ld de,(08ddeh)		;8180   ; alto de la pieza o la figura
 	ld d,a			;8184
-	add hl,de			;8185   ; ancho del trozo + DE
+	add hl,de			;8185   ; Y de la figura + DE
 	ccf			;8186   ; el acarreo, del reves: ahora avisa de lo contrario
 	ret c			;8187   ; sale de se_ve_a_lo_alto si hay acarreo
-	ld a,l			;8188   ; ancho del trozo, byte bajo, a A
-	or a			;8189   ; ancho del trozo, byte bajo: es cero?
+	ld a,l			;8188   ; Y de la figura, a A
+	or a			;8189   ; Y de la figura: es cero?
 	scf			;818a   ; acarreo: se_ve_a_lo_alto dice que no
 	ret z			;818b   ; sale de se_ve_a_lo_alto si es cero
 	ld e,000h		;818c
@@ -6954,19 +6954,19 @@ se_ve_a_lo_alto:		; Acarreo si no se ve a lo alto
 se_ve_a_lo_alto_1:
 	ex de,hl			;8190   ; HL pasa a DE, y al reves
 	ld hl,(076cdh)		;8191   ; alto de la ventana, en puntos
-	sbc hl,de		;8194   ; alto de la ventana, en puntos - ancho del trozo
+	sbc hl,de		;8194   ; alto de la ventana, en puntos - Y de la figura
 	ret c			;8196   ; sale de se_ve_a_lo_alto si hay acarreo: alto de la ventana, en puntos
 	scf			;8197   ; acarreo: se_ve_a_lo_alto dice que no
 	ret z			;8198   ; sale de se_ve_a_lo_alto si es cero
 	ld a,l			;8199   ; alto de la ventana, en puntos, byte bajo, a A
-	ld bc,(08ddeh)		;819a   ; columna de la pieza o la figura
-	cp c			;819e   ; alto de la ventana, en puntos, byte bajo, contra columna de la pieza o la figura
+	ld bc,(08ddeh)		;819a   ; alto de la pieza o la figura
+	cp c			;819e   ; alto de la ventana, en puntos, byte bajo, contra alto de la pieza o la figura, byte bajo
 	jr c,se_ve_a_lo_alto_2		;819f   ; si: adelante, a 0x81A2: filas que se ven
-	ld a,c			;81a1   ; columna de la pieza o la figura, byte bajo, a A
+	ld a,c			;81a1   ; alto de la pieza o la figura, byte bajo, a A
 se_ve_a_lo_alto_2:
 	ld (08de3h),a		;81a2   ; guarda filas que se ven
-	ld a,e			;81a5   ; ancho del trozo, byte bajo, a A
-	ld (08de1h),a		;81a6   ; guarda ancho de la pieza o la figura
+	ld a,e			;81a5   ; Y de la figura, a A
+	ld (08de1h),a		;81a6   ; guarda fila donde empieza lo que se ve
 	or a			;81a9   ; sin acarreo; Z si A es cero
 	ret			;81aa   ; fin de se_ve_a_lo_alto
 prepara_cuadro:		; Las direcciones del cuadro y las rutinas de borrar
@@ -7966,7 +7966,7 @@ copia_a_vram_1:
 	ret			;8c08   ; fin de copia_a_vram
 prepara:		; Variables, pantalla y marcador
 	ld hl,097c3h		;8c09   ; fin de las variables
-	ld de,08d98h		;8c0c   ; pantalla del nivel, o ancho de la pieza
+	ld de,08d98h		;8c0c   ; la primera fila de la pieza, desde la columna que toca
 	call borra_de_a		;8c0f   ; de DE a HL, a cero
 	call prepara_pantalla		;8c12   ; colores, SCREEN 2 e interrupcion
 	call pinta_marcador		;8c15   ; el marcador, de la tabla 0x9D74
